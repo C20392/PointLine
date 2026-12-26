@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PointLine 鐵路模擬器</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">PointLine 鐵路模擬器</span>
+        <span class="brand-tag">HK・TW</span>
+      </div>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰ 選單</button>
+    </div>
+    <nav id="navDrawer" class="nav-drawer open" aria-label="主選單">
+      <button class="nav-btn active" data-view="home" type="button">主頁</button>
+      <button class="nav-btn" data-view="sim" type="button">模擬面板</button>
+      <button class="nav-btn" data-view="expand" type="button">擴充地區</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 主頁 -->
+    <section id="viewHome" class="view active">
+      <div class="hero">
+        <h1>PointLine 鐵路模擬器</h1>
+        <p>先選地區與路線，再選起點與終點；行車時只保留當前路段與進站清理，減輕裝置負擔。</p>
+      </div>
+      <div id="regionGrid" class="grid"></div>
+    </section>
+
+    <!-- 模擬面板 -->
+    <section id="viewSim" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="simRegionTitle">地區模擬面板</h2>
+          <button id="backHomeBtn" class="btn-ghost" type="button">返回主頁</button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="regionSelect">地區</label>
+            <select id="regionSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="lineSelect">路線</label>
+            <select id="lineSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="stationFilter">搜尋車站（站名太多時快速過濾）</label>
+            <input id="stationFilter" type="search" placeholder="輸入站名關鍵字..." />
+          </div>
+
+          <div class="field">
+            <label for="originSelect">起點</label>
+            <select id="originSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="destSelect">終點（不可與起點相同）</label>
+            <select id="destSelect"></select>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="loadTripBtn" class="btn-primary" type="button">產生區間</button>
+          <button id="toggleRunBtn" class="btn-secondary" type="button" disabled>開始行車</button>
+          <button id="stepBtn" class="btn-ghost" type="button" disabled>前進一站</button>
+          <button id="resetBtn" class="btn-ghost" type="button">重設</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="status-bar">
+          <div><strong>目前狀態：</strong><span id="statusText">請先選擇起點與終點</span></div>
+          <div><strong>進度：</strong><span id="progressText">0 / 0</span></div>
+        </div>
+        <div class="track-viewport" id="trackViewport">
+          <div class="empty-hint">尚未載入區間。</div>
+        </div>
+        <div class="log-box" id="logBox"></div>
+      </div>
+    </section>
+
+    <!-- 擴充地區說明 -->
+    <section id="viewExpand" class="view">
+      <div class="panel">
+        <h2>擴充其他地區</h2>
+        <p>在 <code>data/</code> 新增地區 JSON（例如 <code>jp.json</code>），並在 <code>app.js</code> 的 <code>REGION_META</code> 加入一筆設定即可，無需改動核心切片邏輯。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
