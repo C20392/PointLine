@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-title">PointLine 鐵路模擬器</span>
-        <span class="brand-tag">HK・TW</span>
+        <span class="brand-tag">TW</span>
       </div>
       <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰ 選單</button>
     </div>
@@ -23,20 +23,18 @@
   </header>
 
   <main class="container">
-    <!-- 主頁 -->
     <section id="viewHome" class="view active">
       <div class="hero">
         <h1>PointLine 鐵路模擬器</h1>
-        <p>先選地區與路線，再選起點與終點；行車時只保留當前路段與進站清理，減輕裝置負擔。</p>
+        <p>第一版先以台灣為主，選好路線、起點與終點後即可行車；到站時自動清理舊站節點。</p>
       </div>
       <div id="regionGrid" class="grid"></div>
     </section>
 
-    <!-- 模擬面板 -->
     <section id="viewSim" class="view">
       <div class="panel">
         <div class="panel-head">
-          <h2 id="simRegionTitle">地區模擬面板</h2>
+          <h2 id="simRegionTitle">台灣模擬面板</h2>
           <button id="backHomeBtn" class="btn-ghost" type="button">返回主頁</button>
         </div>
 
@@ -52,7 +50,7 @@
           </div>
 
           <div class="field">
-            <label for="stationFilter">搜尋車站（站名太多時快速過濾）</label>
+            <label for="stationFilter">搜尋車站</label>
             <input id="stationFilter" type="search" placeholder="輸入站名關鍵字..." />
           </div>
 
@@ -87,11 +85,10 @@
       </div>
     </section>
 
-    <!-- 擴充地區說明 -->
     <section id="viewExpand" class="view">
       <div class="panel">
         <h2>擴充其他地區</h2>
-        <p>在 <code>data/</code> 新增地區 JSON（例如 <code>jp.json</code>），並在 <code>app.js</code> 的 <code>REGION_META</code> 加入一筆設定即可，無需改動核心切片邏輯。</p>
+        <p>日後要加入香港或其他地區，只需在 <code>data/</code> 新增 JSON 並在 <code>REGION_META</code> 補一筆即可。</p>
       </div>
     </section>
   </main>
